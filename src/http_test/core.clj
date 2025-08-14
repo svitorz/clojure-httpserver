@@ -1,7 +1,12 @@
 (ns http-test.core
+  (:require [org.httpkit.server :refer [run-server]])
   (:gen-class))
 
-(defn -main
-  "I don't do a whole lot ... yet."
-  [& args]
-  (println "Hello, World!"))
+(defn app [req]
+  {:status 200 
+   :headers {"Content-Type" "text/html"}
+   :body (str "Hello, World!")})
+
+(defn -main [& args]
+  (run-server app {:port 3000})
+  (println "Inicializando na porta 3000"))
